@@ -7,93 +7,407 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{ --forest:#1F4B43; --forest-dark:#123932; --peach:#EFAE86; --peach-dark:#E08F5C; --paper:#F2F6F0; --card:#FFFFFF; --ink:#212A22; --ink-soft:#5B6960; --line:#D8E0D6; --brick:#B94A32; --ok:#3E7D5A; --radius:20px; }
+  :root{
+    --forest:#1F4B43;
+    --forest-dark:#123932;
+    --peach:#EFAE86;
+    --peach-dark:#E08F5C;
+    --paper:#F2F6F0;
+    --card:#FFFFFF;
+    --ink:#212A22;
+    --ink-soft:#5B6960;
+    --line:#D8E0D6;
+    --brick:#B94A32;
+    --ok:#3E7D5A;
+    --radius:20px;
+  }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
-  body{ background:#DDE6DC; font-family:'IBM Plex Sans Thai',sans-serif; color:var(--ink); display:flex; justify-content:center; min-height:100vh; padding:24px 12px; }
+  body{
+    background:#DDE6DC;
+    font-family:'IBM Plex Sans Thai',sans-serif;
+    color:var(--ink);
+    display:flex;
+    justify-content:center;
+    min-height:100vh;
+    padding:24px 12px;
+  }
   h1,h2,h3{font-family:'Noto Serif Thai',serif;margin:0;}
-  .device{ width:100%; max-width:430px; background:var(--paper); border-radius:36px; box-shadow:0 30px 60px rgba(18,57,50,0.25); overflow:hidden; border:8px solid var(--forest-dark); min-height:820px; display:flex; flex-direction:column; position:relative; }
+  .device{
+    width:100%;
+    max-width:430px;
+    background:var(--paper);
+    border-radius:36px;
+    box-shadow:0 30px 60px rgba(18,57,50,0.25);
+    overflow:hidden;
+    border:8px solid var(--forest-dark);
+    min-height:820px;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+  }
   .screen{display:none;flex-direction:column;flex:1;min-height:0;}
   .screen.active{display:flex;}
-  .topbar{ background:var(--forest); color:#fff; padding:22px 20px 18px; position:relative; }
+  .topbar{
+    background:var(--forest);
+    color:#fff;
+    padding:22px 20px 18px;
+    position:relative;
+  }
   .topbar .brand{font-size:12px;letter-spacing:.14em;opacity:.75;text-transform:uppercase;margin-bottom:4px;}
   .topbar h1{font-size:22px;font-weight:600;}
-  .topbar .back{ position:absolute;top:20px;right:18px; background:rgba(255,255,255,.14); border:none;color:#fff;width:32px;height:32px;border-radius:50%; font-size:16px;cursor:pointer; }
+  .topbar .back{
+    position:absolute;top:20px;right:18px;
+    background:rgba(255,255,255,.14);
+    border:none;color:#fff;width:32px;height:32px;border-radius:50%;
+    font-size:16px;cursor:pointer;
+  }
   .content{padding:20px;flex:1;overflow-y:auto;}
   .content::-webkit-scrollbar{width:0;}
-  .btn{ width:100%;padding:14px;border-radius:14px;border:none; background:var(--forest);color:#fff;font-family:inherit;font-weight:600;font-size:15px; cursor:pointer; }
-  .btn.outline{background:transparent;color:var(--forest);border:1.5px solid var(--forest); margin-top:10px;}
-  .tabbar{ display:flex;border-top:1px solid var(--line);background:#fff;padding:8px 6px 12px; }
-  .tab{flex:1;text-align:center;font-size:10.5px;color:var(--ink-soft);cursor:pointer;padding:6px 2px;}
-  .tab .ic{font-size:19px;display:block;margin-bottom:3px;}
-  .tab.active{color:var(--forest);font-weight:600;}
-  .admin-card{ background:white; padding:20px; border-radius:16px; box-shadow:0 2px 5px rgba(0,0,0,0.05); margin-bottom:15px; }
-  .login-hero{ background:var(--forest); padding:56px 28px 40px; color:#fff; text-align:center; border-radius:0 0 40px 40px; }
-  .login-hero .mark{ width:64px;height:64px;border-radius:18px;background:var(--peach); margin:0 auto 18px;display:flex;align-items:center;justify-content:center; font-family:'Noto Serif Thai';font-weight:700;font-size:26px;color:var(--forest-dark); transform:rotate(-4deg); }
+
+  /* LOGIN */
+  .login-hero{
+    background:var(--forest);
+    padding:56px 28px 40px;
+    color:#fff;
+    text-align:center;
+    border-radius:0 0 40px 40px;
+  }
+  .login-hero .mark{
+    width:64px;height:64px;border-radius:18px;background:var(--peach);
+    margin:0 auto 18px;display:flex;align-items:center;justify-content:center;
+    font-family:'Noto Serif Thai';font-weight:700;font-size:26px;color:var(--forest-dark);
+    transform:rotate(-4deg);
+  }
+  .login-hero h1{font-size:26px;line-height:1.3;}
+  .login-hero p{font-size:13px;opacity:.8;margin-top:8px;}
   .login-form{padding:28px 24px;}
   .field{margin-bottom:14px;}
   .field label{font-size:12px;color:var(--ink-soft);display:block;margin-bottom:6px;}
-  .field input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);font-size:14.5px;}
-  .service-card{ background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:14px; display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line); cursor:pointer; }
-  .service-card .icon{ width:46px;height:46px;border-radius:12px;flex:0 0 auto; display:flex;align-items:center;justify-content:center;font-size:20px; }
+  .field input,.field select,.field textarea{
+    width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);
+    font-family:inherit;font-size:14.5px;background:#fff;color:var(--ink);
+  }
+  .field textarea{resize:vertical;min-height:80px;}
+  .btn{
+    width:100%;padding:14px;border-radius:14px;border:none;
+    background:var(--forest);color:#fff;font-family:inherit;font-weight:600;font-size:15px;
+    cursor:pointer;transition:transform .12s ease;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn.peach{background:var(--peach-dark);color:#2A1B10;}
+  .btn.outline{background:transparent;color:var(--forest);border:1.5px solid var(--forest);}
+  .hint{font-size:11.5px;color:var(--ink-soft);text-align:center;margin-top:14px;}
+
+  /* HOME */
+  .greeting{margin-bottom:18px;}
+  .greeting .who{font-size:12px;color:var(--ink-soft);}
+  .greeting h2{font-size:21px;margin-top:2px;}
+  .service-card{
+    background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:14px;
+    display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);
+    cursor:pointer;
+  }
+  .service-card .icon{
+    width:46px;height:46px;border-radius:12px;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;font-size:20px;
+  }
   .service-card.consult .icon{background:#E4EFE6;}
   .service-card.lab .icon{background:#F7E3D4;}
   .service-card.pharmacy .icon{background:#E7E9F5;}
-  .status-strip{ background:#fff;border:1px dashed var(--peach-dark);border-radius:16px; padding:14px 16px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center; }
+  .service-card h3{font-size:15.5px;}
+  .service-card p{font-size:12.5px;color:var(--ink-soft);margin-top:4px;line-height:1.5;}
+  .service-card .arrow{margin-left:auto;color:var(--ink-soft);align-self:center;}
+
+  .status-strip{
+    background:#fff;border:1px dashed var(--peach-dark);border-radius:16px;
+    padding:14px 16px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;
+  }
   .status-strip .n{font-family:'Noto Serif Thai';font-weight:700;color:var(--forest);}
-  .ticket{ background:var(--forest);color:#fff;border-radius:18px;position:relative; margin:6px 0 22px;overflow:hidden; }
+  .status-strip small{color:var(--ink-soft);}
+
+  /* SPECIALTY GRID */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px;}
+  .spec{
+    border:1.5px solid var(--line);border-radius:14px;padding:14px 10px;text-align:center;
+    background:#fff;cursor:pointer;font-size:12.5px;font-weight:500;
+  }
+  .spec.selected{border-color:var(--forest);background:#E4EFE6;color:var(--forest-dark);}
+  .spec .em{display:block;font-size:22px;margin-bottom:6px;}
+
+  .toggle-row{display:flex;gap:10px;margin:16px 0;}
+  .toggle-opt{
+    flex:1;border:1.5px solid var(--line);border-radius:14px;padding:12px;text-align:center;
+    background:#fff;cursor:pointer;font-size:13px;
+  }
+  .toggle-opt .price{display:block;font-family:'Noto Serif Thai';font-weight:700;font-size:16px;color:var(--forest);margin-top:2px;}
+  .toggle-opt.selected{border-color:var(--peach-dark);background:#FBF1E8;}
+
+  /* TICKET (signature element) */
+  .ticket{
+    background:var(--forest);color:#fff;border-radius:18px;position:relative;
+    margin:6px 0 22px;overflow:hidden;
+  }
   .ticket-top{padding:22px 20px 16px;}
-  .ticket-top .num{font-family:'Noto Serif Thai';font-weight:700;font-size:40px;margin-top:6px;display:inline-block;}
-  .qr-box{ background:#fff;border-radius:16px;padding:22px;text-align:center;border:1px solid var(--line);margin-bottom:16px; }
-  .qr-img{width:100px;height:100px;margin:0 auto 12px;background:#eee;border-radius:10px;}
+  .ticket-top .label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;}
+  .ticket-top .num{font-family:'Noto Serif Thai';font-weight:700;font-size:40px;margin-top:6px;transform:rotate(-1.5deg);display:inline-block;}
+  .ticket-top .meta{font-size:12.5px;opacity:.85;margin-top:8px;}
+  .perf{
+    height:0;border-top:2px dashed rgba(255,255,255,.35);position:relative;margin:0 18px;
+  }
+  .perf:before,.perf:after{
+    content:'';position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--paper);
+  }
+  .perf:before{left:-27px;}
+  .perf:after{right:-27px;}
+  .ticket-bottom{padding:16px 20px 20px;font-size:12.5px;opacity:.9;display:flex;justify-content:space-between;}
+
+  .qr-box{
+    background:#fff;border-radius:16px;padding:22px;text-align:center;border:1px solid var(--line);margin-bottom:16px;
+  }
+  .qr-img{width:170px;height:170px;margin:0 auto 12px;background:
+    repeating-linear-gradient(45deg,#1F4B43 0 6px,#fff 6px 12px),
+    repeating-linear-gradient(-45deg,#1F4B43 0 6px,transparent 6px 12px);
+    border-radius:10px;border:6px solid #fff;box-shadow:0 0 0 1.5px var(--line);
+  }
+  .qr-box .amt{font-family:'Noto Serif Thai';font-weight:700;font-size:24px;color:var(--forest);}
+
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px;}
+  .cal .d{
+    aspect-ratio:1;border-radius:10px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;
+    font-size:13px;background:#fff;cursor:pointer;
+  }
+  .cal .d.selected{background:var(--forest);color:#fff;border-color:var(--forest);}
+  .cal .d.off{opacity:.3;pointer-events:none;}
+  .time-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+  .time-chip{padding:9px 14px;border-radius:20px;border:1.5px solid var(--line);font-size:12.5px;background:#fff;cursor:pointer;}
+  .time-chip.selected{background:var(--peach-dark);border-color:var(--peach-dark);color:#2A1B10;}
+
+  .med-row{
+    display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:13px 15px;margin-bottom:10px;
+  }
+  .med-row .nm{font-size:14px;}
+  .med-row .sub{font-size:11.5px;color:var(--ink-soft);}
+  .qty{display:flex;align-items:center;gap:10px;}
+  .qty button{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:14px;line-height:1;}
+
+  .tabbar{
+    display:flex;border-top:1px solid var(--line);background:#fff;padding:8px 6px 12px;
+  }
+  .tab{flex:1;text-align:center;font-size:10.5px;color:var(--ink-soft);cursor:pointer;padding:6px 2px;}
+  .tab .ic{font-size:19px;display:block;margin-bottom:3px;}
+  .tab.active{color:var(--forest);font-weight:600;}
+
+  .section-title{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:20px 0 10px;}
+  .section-title:first-child{margin-top:0;}
+  .note{font-size:11.5px;color:var(--ink-soft);line-height:1.6;background:#EDEEDF;border-radius:12px;padding:12px 14px;margin-top:6px;}
 </style>
 </head>
 <body>
 <div class="device" id="app">
-
-  <!-- ADMIN SCREEN -->
-  <div class="screen" id="screen-admin">
-    <div class="topbar"><button class="back" onclick="go('home')">‹</button><div class="brand" data-i18n="adminTitle">Admin Panel</div><h1 data-i18n="adminHeader">ระบบจัดการ</h1></div>
-    <div class="content">
-      <div class="admin-card">
-        <h3 data-i18n="reportTitle">ดาวน์โหลดรีพอร์ต</h3>
-        <button class="btn" onclick="downloadReport()" data-i18n="downloadBtn">ดาวน์โหลดรีพอร์ต (.txt)</button>
-      </div>
-      <div class="admin-card">
-        <h3 data-i18n="langTitle">สลับภาษา</h3>
-        <button class="btn outline" onclick="setLang('th')">TH</button>
-        <button class="btn outline" onclick="setLang('en')">EN</button>
-      </div>
-    </div>
-  </div>
 
   <!-- LOGIN -->
   <div class="screen active" id="screen-login">
     <div class="login-hero">
       <div class="mark">OH</div>
       <h1>Ornsirin<br>Health Link</h1>
+      <p>ปรึกษาหมอ ตรวจแลป รับยา ได้ที่บ้าน</p>
     </div>
     <div class="login-form">
-      <div class="field"><label>รหัสบ้านเลขที่</label><input placeholder="A-102"></div>
+      <div class="field"><label>เบอร์โทรศัพท์ / รหัสบ้านเลขที่</label><input placeholder="เช่น 081-234-5678 หรือ A-102"></div>
+      <div class="field"><label>รหัสผ่าน</label><input type="password" placeholder="••••••••"></div>
       <button class="btn" onclick="go('home')">เข้าสู่ระบบ</button>
+      <p class="hint">ยังไม่มีบัญชี? ลงทะเบียนด้วยเลขที่ห้อง/บ้านในโครงการอรสิริน</p>
     </div>
   </div>
 
   <!-- HOME -->
   <div class="screen" id="screen-home">
-    <div class="topbar"><div class="brand">Ornsirin Health Link</div><h1 data-i18n="welcome">สวัสดีครับ</h1></div>
+    <div class="topbar"><div class="brand">Ornsirin Health Link</div><h1>สวัสดีครับ คุณสมชาย</h1></div>
     <div class="content">
       <div class="status-strip">
-        <div><small>คิวปรึกษา</small><br><span class="n">#A014 · รอ 12 นาที</span></div>
+        <div><small>คิวปรึกษาที่กำลังรอ</small><br><span class="n">#A014 · รอ 12 นาที</span></div>
+        <button class="btn outline" style="width:auto;padding:8px 14px;font-size:12px;" onclick="go('queueStatus')">ดู</button>
       </div>
+
+      <div class="section-title">บริการทั้งหมด</div>
       <div class="service-card consult" onclick="go('consultForm')">
         <div class="icon">🩺</div>
-        <div><h3>ขอคำปรึกษาแพทย์</h3></div>
+        <div><h3>ขอคำปรึกษาแพทย์</h3><p>พิมพ์อาการ เลือกแผนก เข้าคิว VDO call กับหมอ</p></div>
+        <div class="arrow">›</div>
       </div>
+      <div class="service-card lab" onclick="go('labForm')">
+        <div class="icon">🧪</div>
+        <div><h3>นัดเจาะเลือด/ตรวจแล็บที่บ้าน</h3><p>เจ้าหน้าที่เข้าไปเก็บตัวอย่างถึงที่พัก</p></div>
+        <div class="arrow">›</div>
+      </div>
+      <div class="service-card pharmacy" onclick="go('pharmacyForm')">
+        <div class="icon">💊</div>
+        <div><h3>สั่งยาต่อเนื่อง/ยาสามัญ</h3><p>รับยาที่บ้าน ไม่ต้องเดินทาง</p></div>
+        <div class="arrow">›</div>
+      </div>
+
+      <div class="note">🔒 ข้อมูลอาการและประวัติสุขภาพของท่านถูกเข้ารหัสและใช้เพื่อการปรึกษาแพทย์เท่านั้น</div>
     </div>
     <div class="tabbar">
-      <div class="tab active" onclick="go('home')"><span class="ic">🏠</span>หน้าหลัก</div>
-      <div class="tab" onclick="go('admin')"><span class="ic">⚙️</span>Admin</div>
+      <div class="tab active"><span class="ic">🏠</span>หน้าหลัก</div>
+      <div class="tab" onclick="go('queueStatus')"><span class="ic">🎟️</span>คิว/นัดหมาย</div>
+      <div class="tab"><span class="ic">📄</span>ประวัติ</div>
+      <div class="tab"><span class="ic">👤</span>โปรไฟล์</div>
+    </div>
+  </div>
+
+  <!-- CONSULT FORM -->
+  <div class="screen" id="screen-consultForm">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><div class="brand">ขั้นตอนที่ 1/2</div><h1>ขอคำปรึกษาแพทย์</h1></div>
+    <div class="content">
+      <div class="section-title">เลือกแผนกที่ต้องการปรึกษา</div>
+      <div class="grid2" id="specGrid">
+        <div class="spec" data-v="general"><span class="em">🌡️</span>อายุรกรรมทั่วไป</div>
+        <div class="spec" data-v="neuro"><span class="em">🧠</span>หมอสมอง/ประสาท</div>
+        <div class="spec" data-v="psych"><span class="em">🧘</span>จิตแพทย์</div>
+        <div class="spec" data-v="obgyn"><span class="em">🤰</span>สูตินรีเวช</div>
+        <div class="spec" data-v="peds"><span class="em">🧒</span>กุมารเวช</div>
+        <div class="spec" data-v="skin"><span class="em">🩹</span>ผิวหนัง</div>
+      </div>
+
+      <div class="section-title">อาการเบื้องต้น</div>
+      <div class="field"><textarea placeholder="เช่น ปวดหัวมา 2 วัน มีไข้ต่ำๆ เวียนศีรษะเวลาลุกยืน..."></textarea></div>
+
+      <div class="section-title">ประเภทบริการ</div>
+      <div class="toggle-row" id="serviceType">
+        <div class="toggle-opt" data-v="consult">ปรึกษาอาการ<span class="price">400 ฿</span></div>
+        <div class="toggle-opt" data-v="cert">ปรึกษา + ใบรับรองแพทย์<span class="price">500 ฿</span></div>
+      </div>
+
+      <button class="btn" onclick="go('queueGet')">ส่งคำขอเข้าคิว</button>
+    </div>
+  </div>
+
+  <!-- QUEUE ISSUED + QR -->
+  <div class="screen" id="screen-queueGet">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><div class="brand">ขั้นตอนที่ 2/2</div><h1>ยืนยันคิวด้วยการชำระเงิน</h1></div>
+    <div class="content">
+      <div class="ticket">
+        <div class="ticket-top">
+          <div class="label">คิวของท่าน</div>
+          <span class="num">A-014</span>
+          <div class="meta">แผนก: หมอสมอง/ประสาท · รอประมาณ 12 นาที</div>
+        </div>
+        <div class="perf"></div>
+        <div class="ticket-bottom"><span>Ornsirin Health Link</span><span>12 ก.ค. 2569</span></div>
+      </div>
+
+      <div class="qr-box">
+        <div class="qr-img"></div>
+        <div>สแกนจ่ายผ่าน PromptPay</div>
+        <div class="amt">400.00 ฿</div>
+      </div>
+      <button class="btn peach" onclick="go('queueStatus')">ฉันชำระเงินแล้ว</button>
+      <p class="hint">คิวจะถูกยืนยันอัตโนมัติเมื่อระบบตรวจพบการชำระเงิน</p>
+    </div>
+  </div>
+
+  <!-- QUEUE STATUS -->
+  <div class="screen" id="screen-queueStatus">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><h1>สถานะคิวของฉัน</h1></div>
+    <div class="content">
+      <div class="ticket" style="background:var(--ok);">
+        <div class="ticket-top">
+          <div class="label">ยืนยันแล้ว · รอเข้าห้องตรวจ</div>
+          <span class="num">A-014</span>
+          <div class="meta">นพ. — หมอสมอง/ประสาท · คิวถัดไปใน ~8 นาที</div>
+        </div>
+        <div class="perf"></div>
+        <div class="ticket-bottom"><span>จ่ายแล้ว 400 ฿</span><span>#TXN88213</span></div>
+      </div>
+      <button class="btn" style="background:var(--brick);">🎥 เข้าร่วม VDO Call (พร้อมใช้เมื่อถึงคิว)</button>
+      <div class="note">เมื่อถึงคิวของท่าน ระบบจะแจ้งเตือนและปุ่มวิดีโอคอลจะเปิดใช้งานให้กดเข้าห้องปรึกษาได้ทันที</div>
+    </div>
+    <div class="tabbar">
+      <div class="tab" onclick="go('home')"><span class="ic">🏠</span>หน้าหลัก</div>
+      <div class="tab active"><span class="ic">🎟️</span>คิว/นัดหมาย</div>
+      <div class="tab"><span class="ic">📄</span>ประวัติ</div>
+      <div class="tab"><span class="ic">👤</span>โปรไฟล์</div>
+    </div>
+  </div>
+
+  <!-- LAB FORM -->
+  <div class="screen" id="screen-labForm">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><h1>นัดเจาะเลือดที่บ้าน</h1></div>
+    <div class="content">
+      <div class="section-title">เลือกวันที่สะดวก</div>
+      <div class="cal">
+        <div class="d off">อา</div><div class="d off">จ</div><div class="d">อ</div><div class="d selected">พ</div><div class="d">พฤ</div><div class="d">ศ</div><div class="d off">ส</div>
+      </div>
+      <div class="section-title">ช่วงเวลา</div>
+      <div class="time-row">
+        <div class="time-chip">07:00–09:00</div>
+        <div class="time-chip selected">09:00–11:00</div>
+        <div class="time-chip">13:00–15:00</div>
+        <div class="time-chip">15:00–17:00</div>
+      </div>
+      <div class="section-title">รายการตรวจ</div>
+      <div class="field"><textarea placeholder="เช่น ตรวจน้ำตาลในเลือด, ตรวจไขมัน, ตรวจการทำงานไต (หรือแนบใบสั่งตรวจจากแพทย์)"></textarea></div>
+      <div class="field"><label>ที่อยู่รับบริการ</label><input value="อรสิริน บ้านเลขที่ A-102"></div>
+      <button class="btn" onclick="go('labConfirm')">ยืนยันนัดหมาย</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-labConfirm">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><h1>นัดหมายสำเร็จ</h1></div>
+    <div class="content">
+      <div class="ticket">
+        <div class="ticket-top">
+          <div class="label">นัดเจาะเลือดที่บ้าน</div>
+          <span class="num" style="font-size:26px;">พุธ 15 ก.ค. 2569</span>
+          <div class="meta">ช่วงเวลา 09:00–11:00 น. · A-102</div>
+        </div>
+        <div class="perf"></div>
+        <div class="ticket-bottom"><span>เจ้าหน้าที่จะโทรแจ้งก่อนถึง 30 นาที</span><span>#LAB2201</span></div>
+      </div>
+      <button class="btn" onclick="go('home')">กลับหน้าหลัก</button>
+    </div>
+  </div>
+
+  <!-- PHARMACY -->
+  <div class="screen" id="screen-pharmacyForm">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><h1>สั่งยาต่อเนื่อง/ยาสามัญ</h1></div>
+    <div class="content">
+      <div class="toggle-row">
+        <div class="toggle-opt selected">ยาโรคประจำตัว (ต่อใบสั่งยาเดิม)</div>
+        <div class="toggle-opt">ยาสามัญทั่วไป</div>
+      </div>
+      <div class="section-title">รายการยาของฉัน</div>
+      <div class="med-row">
+        <div><div class="nm">Amlodipine 5mg</div><div class="sub">ยาความดัน · เหลืออีก 4 วัน</div></div>
+        <div class="qty"><button>−</button><span>1</span><button>+</button></div>
+      </div>
+      <div class="med-row">
+        <div><div class="nm">Metformin 500mg</div><div class="sub">ยาเบาหวาน · เหลืออีก 6 วัน</div></div>
+        <div class="qty"><button>−</button><span>2</span><button>+</button></div>
+      </div>
+      <div class="section-title">ที่อยู่จัดส่ง</div>
+      <div class="field"><input value="อรสิริน บ้านเลขที่ A-102"></div>
+      <button class="btn" onclick="go('pharmacyConfirm')">ยืนยันสั่งยา</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-pharmacyConfirm">
+    <div class="topbar"><button class="back" onclick="go('home')">‹</button><h1>สั่งยาสำเร็จ</h1></div>
+    <div class="content">
+      <div class="ticket">
+        <div class="ticket-top">
+          <div class="label">คำสั่งยา #RX-0455</div>
+          <span class="num" style="font-size:24px;">กำลังจัด</span>
+          <div class="meta">Amlodipine 5mg × 1, Metformin 500mg × 2</div>
+        </div>
+        <div class="perf"></div>
+        <div class="ticket-bottom"><span>คาดว่าถึงบ้านใน 1–2 วัน</span><span>A-102</span></div>
+      </div>
+      <div class="note">เภสัชกรจะตรวจสอบใบสั่งยาเดิมก่อนจัดส่งทุกครั้ง หากพบยาที่ต้องปรับขนาดจะติดต่อกลับก่อน</div>
+      <button class="btn" onclick="go('home')">กลับหน้าหลัก</button>
     </div>
   </div>
 
@@ -104,27 +418,30 @@ function go(name){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById('screen-'+name).classList.add('active');
 }
-
-const langData = {
-    th: { adminTitle: "Admin Panel", adminHeader: "ระบบจัดการ", reportTitle: "ดาวน์โหลดรีพอร์ตการรักษา", downloadBtn: "ดาวน์โหลด", langTitle: "สลับภาษา", welcome: "สวัสดีครับ" },
-    en: { adminTitle: "Admin Panel", adminHeader: "Admin System", reportTitle: "Download Medical Reports", downloadBtn: "Download", langTitle: "Change Language", welcome: "Welcome" }
-};
-
-function setLang(lang) {
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-        el.innerText = langData[lang][el.getAttribute("data-i18n")];
-    });
-}
-
-function downloadReport() {
-    const reportContent = "Report: Patient Health Data \nStatus: Completed VDO Call";
-    const blob = new Blob([reportContent], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "Report.txt";
-    a.click();
-}
+document.querySelectorAll('#specGrid .spec').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('#specGrid .spec').forEach(s=>s.classList.remove('selected'));
+    el.classList.add('selected');
+  });
+});
+document.querySelectorAll('#serviceType .toggle-opt').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('#serviceType .toggle-opt').forEach(s=>s.classList.remove('selected'));
+    el.classList.add('selected');
+  });
+});
+document.querySelectorAll('.cal .d:not(.off)').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('.cal .d').forEach(s=>s.classList.remove('selected'));
+    el.classList.add('selected');
+  });
+});
+document.querySelectorAll('.time-chip').forEach(el=>{
+  el.addEventListener('click',()=>{
+    document.querySelectorAll('.time-chip').forEach(s=>s.classList.remove('selected'));
+    el.classList.add('selected');
+  });
+});
 </script>
 </body>
 </html>
